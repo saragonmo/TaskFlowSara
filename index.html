@@ -1,0 +1,87 @@
+<header>
+    TaskFlow
+</header>
+<main>
+
+    <section class="form-section">
+        <h2>Nueva Tarea</h2>
+
+        <form id="task-form">
+
+            <!--campo 1: texto de la tarea -->
+            <div class="form-group">
+                <label for="task-title">Descripción de la tarea:</label>
+                <input
+                type="text"
+                id="task-title"
+                name="title"
+                placeholder="Ingrese la descripción de la tarea"
+                required>
+            </div>
+
+            <!--Campo 2: Selector de Categoría -->
+
+            <div class="form-group">
+                <label for="task-category">Categoría:</label>
+                <select id="task-category" name="taskCategory">
+                    <option value="">Seleccione una categoría</option>
+                    <option value="General">General</option>
+                    <option value="Estudios">Estudios</option>
+                    <option value="Personal">Personal</option>
+                </select>
+            </div>
+
+            <!--Botón de Guardado-->
+            <button type="submit" id="btn-add-task">Guardar Tarea</button>
+        </form>
+    </section>
+
+    <section class_"tasks-section>
+        <div class="tasks-header">
+            <h2>Tus tareas</h2>
+            <div class="filter-group">
+                <label for="filter-select">Filtrar por estado</label>
+                <select id="filter-select">
+                    <option value="all">Todas</option>
+                    <option value="pending">Pendientes</option>
+                    <option value="completed">Completadas</option>
+                </select>
+            </div>
+        </div>
+
+        <ul id="task-list" class="task-list">
+            <!--se llenara dinamicamente-->
+        </ul>
+            
+    </section>
+
+</main>
+<aside class="sidebar-stats">
+    <h2>Estadísticas</h2>
+
+    <div class="stats-card">
+        <span class="stats-label">Total de Tareas:</span>
+        <strong id="stat-total">0</strong>
+        </div>
+
+        <div class="stats-card">
+        <span class="stats-label">Pendientes:</span>
+        <strong id="stat-pending">0</strong>
+        </div>
+
+        <div class="stats-card">
+        <span class="stats-label">Completadas:</span>
+        <strong id="stat-completed">0</strong>
+        </div>
+</aside>
+
+<template id="task-item-template">
+    <li class="task-item" data-id="">
+        <div class="task-content">
+            <input type="checkbox" class="task-checkbox" id="">
+            <span class="task-text" for=""></label>
+            <span class="task-badges"></span>
+        </div>
+        <button type="button" class="btn-delete" aria-label="Eliminar Tarea">Eliminar</button>
+    </li>
+</template>
