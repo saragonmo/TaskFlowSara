@@ -1,87 +1,110 @@
-<header>
-    TaskFlow
-</header>
-<main>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow</title>
+  
+  <!-- Enlace a tu archivo CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-    <section class="form-section">
+  <!-- Cabecera de la aplicación -->
+  <header class="app-header">
+    <h1>TaskFlow</h1>
+  </header>
+
+  <!-- Contenedor principal que envuelve <main> y <aside> para Flexbox -->
+  <div class="app-container">
+    
+    <main class="main-content">
+      <!-- Sección 1: Formulario de Nueva Tarea -->
+      <section class="form-section">
         <h2>Nueva Tarea</h2>
 
         <form id="task-form">
+          <!-- Campo 1: Descripción -->
+          <div class="form-group">
+            <label for="task-title">Descripción de la tarea:</label>
+            <input
+              type="text"
+              id="task-title"
+              name="title"
+              placeholder="Ingrese la descripción de la tarea"
+              required
+            >
+          </div>
 
-            <!--campo 1: texto de la tarea -->
-            <div class="form-group">
-                <label for="task-title">Descripción de la tarea:</label>
-                <input
-                type="text"
-                id="task-title"
-                name="title"
-                placeholder="Ingrese la descripción de la tarea"
-                required>
-            </div>
+          <!-- Campo 2: Categoría -->
+          <div class="form-group">
+            <label for="task-category">Categoría:</label>
+            <select id="task-category" name="taskCategory">
+              <option value="">Seleccione una categoría</option>
+              <option value="General">General</option>
+              <option value="Estudios">Estudios</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
 
-            <!--Campo 2: Selector de Categoría -->
-
-            <div class="form-group">
-                <label for="task-category">Categoría:</label>
-                <select id="task-category" name="taskCategory">
-                    <option value="">Seleccione una categoría</option>
-                    <option value="General">General</option>
-                    <option value="Estudios">Estudios</option>
-                    <option value="Personal">Personal</option>
-                </select>
-            </div>
-
-            <!--Botón de Guardado-->
-            <button type="submit" id="btn-add-task">Guardar Tarea</button>
+          <!-- Botón de guardado -->
+          <button type="submit" id="btn-add-task">Guardar Tarea</button>
         </form>
-    </section>
+      </section>
 
-    <section class_"tasks-section>
+      <!-- Sección 2: Lista y Filtros (Corregida la clase) -->
+      <section class="tasks-section">
         <div class="tasks-header">
-            <h2>Tus tareas</h2>
-            <div class="filter-group">
-                <label for="filter-select">Filtrar por estado</label>
-                <select id="filter-select">
-                    <option value="all">Todas</option>
-                    <option value="pending">Pendientes</option>
-                    <option value="completed">Completadas</option>
-                </select>
-            </div>
+          <h2>Tus tareas</h2>
+          <div class="filter-group">
+            <label for="filter-select">Filtrar por estado:</label>
+            <select id="filter-select">
+              <option value="all">Todas</option>
+              <option value="pending">Pendientes</option>
+              <option value="completed">Completadas</option>
+            </select>
+          </div>
         </div>
 
         <ul id="task-list" class="task-list">
-            <!--se llenara dinamicamente-->
+          <!-- Se llenará dinámicamente con JavaScript -->
         </ul>
-            
-    </section>
+      </section>
+    </main>
 
-</main>
-<aside class="sidebar-stats">
-    <h2>Estadísticas</h2>
+    <!-- Panel lateral de estadísticas -->
+    <aside class="sidebar-stats">
+      <h2>Estadísticas</h2>
 
-    <div class="stats-card">
+      <div class="stats-card">
         <span class="stats-label">Total de Tareas:</span>
         <strong id="stat-total">0</strong>
-        </div>
+      </div>
 
-        <div class="stats-card">
+      <div class="stats-card">
         <span class="stats-label">Pendientes:</span>
         <strong id="stat-pending">0</strong>
-        </div>
+      </div>
 
-        <div class="stats-card">
+      <div class="stats-card">
         <span class="stats-label">Completadas:</span>
         <strong id="stat-completed">0</strong>
-        </div>
-</aside>
+      </div>
+    </aside>
 
-<template id="task-item-template">
+  </div> <!-- Cierre de app-container -->
+
+  <!-- Plantilla HTML invisible para clonar con JS -->
+  <template id="task-item-template">
     <li class="task-item" data-id="">
-        <div class="task-content">
-            <input type="checkbox" class="task-checkbox" id="">
-            <span class="task-text" for=""></label>
-            <span class="task-badges"></span>
-        </div>
-        <button type="button" class="btn-delete" aria-label="Eliminar Tarea">Eliminar</button>
+      <div class="task-content">
+        <input type="checkbox" class="task-checkbox" id="">
+        <label class="task-text" for=""></label>
+        <span class="task-badge"></span>
+      </div>
+      <button type="button" class="btn-delete" aria-label="Eliminar Tarea">Eliminar</button>
     </li>
-</template>
+  </template>
+
+</body>
+</html>
