@@ -4,42 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaskFlow</title>
-  
-  <!-- Enlace a tu archivo CSS -->
-  <link rel="stylesheet" href="styles.css">
+
+  <!-- Carga rápida de Tailwind CSS mediante CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
+<body class="bg-gray-100 p-6 min-h-screen">
 
   <!-- Cabecera de la aplicación -->
-  <header class="app-header">
-    <h1>TaskFlow</h1>
+  <header class="text-center mb-8">
+    <h1 class="text-4xl font-bold text-indigo-600">TaskFlow</h1>
   </header>
 
-  <!-- Contenedor principal que envuelve <main> y <aside> para Flexbox -->
-  <div class="app-container">
+  <!-- Contenedor principal responsive (Flexbox) -->
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-start px-4">
     
-    <main class="main-content">
-      <!-- Sección 1: Formulario de Nueva Tarea -->
-      <section class="form-section">
-        <h2>Nueva Tarea</h2>
+    <!-- Columna izquierda: Formulario y Lista de tareas -->
+    <main class="flex-1 w-full flex flex-col gap-6">
 
-        <form id="task-form">
+      <!-- Sección 1: Formulario de Nueva Tarea (Tarjeta flotante) -->
+      <section class="bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Nueva Tarea</h2>
+
+        <form id="task-form" class="flex flex-col gap-4">
           <!-- Campo 1: Descripción -->
-          <div class="form-group">
-            <label for="task-title">Descripción de la tarea:</label>
+          <div class="flex flex-col gap-1">
+            <label for="task-title" class="text-sm font-medium text-gray-700">Descripción:</label>
             <input
               type="text"
               id="task-title"
               name="title"
               placeholder="Ingrese la descripción de la tarea"
               required
+              class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
             >
           </div>
 
           <!-- Campo 2: Categoría -->
-          <div class="form-group">
-            <label for="task-category">Categoría:</label>
-            <select id="task-category" name="taskCategory">
+          <div class="flex flex-col gap-1">
+            <label for="task-category" class="text-sm font-medium text-gray-700">Categoría:</label>
+            <select
+              id="task-category"
+              name="taskCategory"
+              class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+            >
               <option value="">Seleccione una categoría</option>
               <option value="General">General</option>
               <option value="Estudios">Estudios</option>
@@ -48,17 +55,27 @@
           </div>
 
           <!-- Botón de guardado -->
-          <button type="submit" id="btn-add-task">Guardar Tarea</button>
+          <button
+            type="submit"
+            id="btn-add-task"
+            class="mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold p-3 rounded-lg transition active:scale-95"
+          >
+            Guardar Tarea
+          </button>
         </form>
       </section>
 
-      <!-- Sección 2: Lista y Filtros (Corregida la clase) -->
-      <section class="tasks-section">
-        <div class="tasks-header">
-          <h2>Tus tareas</h2>
-          <div class="filter-group">
-            <label for="filter-select">Filtrar por estado:</label>
-            <select id="filter-select">
+      <!-- Sección 2: Lista y Filtros (Tarjeta flotante) -->
+      <section class="bg-white p-6 rounded-lg shadow-md">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+          <h2 class="text-xl font-bold text-gray-800">Tus tareas</h2>
+          
+          <div class="flex items-center gap-2">
+            <label for="filter-select" class="text-sm font-medium text-gray-700">Filtrar por estado:</label>
+            <select
+              id="filter-select"
+              class="p-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
               <option value="all">Todas</option>
               <option value="pending">Pendientes</option>
               <option value="completed">Completadas</option>
@@ -66,43 +83,44 @@
           </div>
         </div>
 
-        <ul id="task-list" class="task-list">
-          <!-- Se llenará dinámicamente con JavaScript -->
+        <ul id="task-list" class="divide-y divide-gray-200">
+          <!-- Se llenará dinámicamente -->
         </ul>
       </section>
+
     </main>
 
-    <!-- Panel lateral de estadísticas -->
-    <aside class="sidebar-stats">
-      <h2>Estadísticas</h2>
+    <!-- Columna derecha: Panel lateral de estadísticas (Tarjeta flotante) -->
+    <aside class="w-full md:w-80 bg-white p-6 rounded-lg shadow-md">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Estadísticas</h2>
 
-      <div class="stats-card">
-        <span class="stats-label">Total de Tareas:</span>
-        <strong id="stat-total">0</strong>
+      <div class="flex justify-between py-3 border-b border-gray-200">
+        <span class="text-gray-600">Total de Tareas:</span>
+        <strong id="stat-total" class="text-gray-900">0</strong>
       </div>
 
-      <div class="stats-card">
-        <span class="stats-label">Pendientes:</span>
-        <strong id="stat-pending">0</strong>
+      <div class="flex justify-between py-3 border-b border-gray-200">
+        <span class="text-gray-600">Pendientes:</span>
+        <strong id="stat-pending" class="text-gray-900">0</strong>
       </div>
 
-      <div class="stats-card">
-        <span class="stats-label">Completadas:</span>
-        <strong id="stat-completed">0</strong>
+      <div class="flex justify-between py-3">
+        <span class="text-gray-600">Completadas:</span>
+        <strong id="stat-completed" class="text-gray-900">0</strong>
       </div>
     </aside>
 
-  </div> <!-- Cierre de app-container -->
+  </div> <!-- Cierre del contenedor principal -->
 
-  <!-- Plantilla HTML invisible para clonar con JS -->
+  <!-- Plantilla HTML para clonar con JS -->
   <template id="task-item-template">
-    <li class="task-item" data-id="">
-      <div class="task-content">
-        <input type="checkbox" class="task-checkbox" id="">
-        <label class="task-text" for=""></label>
-        <span class="task-badge"></span>
+    <li class="task-item flex items-center justify-between p-3 border-b border-gray-100" data-id="">
+      <div class="flex items-center gap-3">
+        <input type="checkbox" class="task-checkbox h-4 w-4 text-indigo-600 rounded">
+        <label class="task-text text-gray-800"></label>
+        <span class="task-badge px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-600"></span>
       </div>
-      <button type="button" class="btn-delete" aria-label="Eliminar Tarea">Eliminar</button>
+      <button type="button" class="btn-delete text-red-500 hover:text-red-700 text-sm font-medium" aria-label="Eliminar Tarea">Eliminar</button>
     </li>
   </template>
 
