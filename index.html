@@ -113,16 +113,18 @@
   </div> <!-- Cierre del contenedor principal -->
 
   <!-- Plantilla HTML para clonar con JS -->
-  <template id="task-item-template">
-    <li class="task-item flex items-center justify-between p-3 border-b border-gray-100" data-id="">
-      <div class="flex items-center gap-3">
-        <input type="checkbox" class="task-checkbox h-4 w-4 text-indigo-600 rounded">
-        <label class="task-text text-gray-800"></label>
-        <span class="task-badge px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-600"></span>
-      </div>
-      <button type="button" class="btn-delete text-red-500 hover:text-red-700 text-sm font-medium" aria-label="Eliminar Tarea">Eliminar</button>
-    </li>
-  </template>
+<template id="task-item-template">
+  <!-- Revisa que ponga 'task-item' dentro de class -->
+  <li class="task-item flex items-center justify-between p-3 border-b border-gray-100">
+    <div class="flex items-center gap-3">
+      <input type="checkbox" class="task-checkbox h-4 w-4 text-indigo-600 rounded">
+      <label class="task-text text-gray-800"></label>
+      <span class="task-badge px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-600"></span>
+    </div>
+    <button type="button" class="btn-delete text-red-500 hover:text-red-700 text-sm font-medium">Eliminar</button>
+  </li>
+</template>
+  <script src="app.js"></script>
 
 </body>
 </html>
