@@ -24,4 +24,5 @@ FUNCIONALIDADES PRINCIPALES
 
 DESPLIEGUE
 
-La aplicación se encuentra desplegada en Vercel.
+La aplicación se encuentra disponible en línea a través de Vercel:
+https://task-flow-sara.vercel.app
