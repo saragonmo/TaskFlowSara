@@ -4,11 +4,52 @@ const taskTitleInput = document.getElementById('task-title');
 const taskCategorySelect = document.getElementById('task-category');
 const taskList = document.getElementById('task-list');
 const taskTemplate = document.getElementById('task-item-template');
+const pendingCounter = document.getElementById('pending-counter');
+const filterSelect = document.getElementById('filter-select');
 
-// Array de tareas en memoria
+// Estado global de la aplicación
 const tasks = [];
+let currentFilter = 'all';
 
-// 2. Función para clonar el <template> y pintar la tarea en el DOM
+// 2. Funciones de ayuda y localStorage
+function saveTasksToLocalStorage() {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+
+function updatePendingCounter() {
+  if (pendingCounter) {
+    const count = tasks.filter(task => !task.completed).length;
+    pendingCounter.textContent = count;
+  }
+}
+
+function renderFilteredTasks() {
+  // Limpiamos la lista <ul> antes de volver a pintar
+  taskList.innerHTML = '';
+
+  // Filtramos el array según el filtro activo
+  const filteredTasks = tasks.filter(task => {
+    if (currentFilter === 'pending') return !task.completed;
+    if (currentFilter === 'completed') return task.completed;
+    return true; // 'all'
+  });
+
+  // Pintamos únicamente las tareas filtradas
+  filteredTasks.forEach(task => renderTask(task));
+}
+
+function loadTasksFromLocalStorage() {
+  const storedTasks = localStorage.getItem('tasks');
+  if (storedTasks) {
+    const parsedTasks = JSON.parse(storedTasks);
+    tasks.length = 0;
+    tasks.push(...parsedTasks);
+  }
+  renderFilteredTasks();
+  updatePendingCounter();
+}
+
+// 3. Renderizar una tarea con la plantilla <template>
 function renderTask(task) {
   const clone = taskTemplate.content.cloneNode(true);
 
@@ -17,17 +58,22 @@ function renderTask(task) {
   const label = clone.querySelector('.task-text');
   const badge = clone.querySelector('.task-badge');
 
-  // Asignación de datos e IDs
   li.dataset.id = task.id;
   checkbox.id = `task-${task.id}`;
+  checkbox.checked = task.completed;
+
   label.textContent = task.title;
   label.setAttribute('for', `task-${task.id}`);
   badge.textContent = task.category;
 
+  if (task.completed) {
+    label.classList.add('line-through', 'text-gray-400');
+  }
+
   taskList.appendChild(clone);
 }
 
-// 3. Escuchador del evento submit en el formulario
+// 4. Crear tarea (Formulario submit)
 taskForm.addEventListener('submit', function(event) {
   event.preventDefault();
 
@@ -44,15 +90,16 @@ taskForm.addEventListener('submit', function(event) {
   };
 
   tasks.push(newTask);
-  renderTask(newTask);
+  saveTasksToLocalStorage();
+  renderFilteredTasks();
+  updatePendingCounter();
 
   taskForm.reset();
 });
 
-// 4. Delegación de eventos para eliminar y marcar tareas como completadas
+// 5. Delegación de eventos en la lista (Eliminar y Completar)
 taskList.addEventListener('click', function(event) {
-  
-  // A) ELIMINAR TAREA
+  // Eliminar
   if (event.target.classList.contains('btn-delete')) {
     const taskItem = event.target.closest('li');
     const taskId = taskItem.dataset.id;
@@ -62,33 +109,34 @@ taskList.addEventListener('click', function(event) {
       tasks.splice(index, 1);
     }
 
-    taskItem.remove();
-    console.log('Tarea eliminada:', taskId);
+    saveTasksToLocalStorage();
+    renderFilteredTasks();
+    updatePendingCounter();
   }
 
-  // B) MARCAR / DESMARCAR CHECKBOX (Nuevo)
+  // Completar / Desmarcar
   if (event.target.classList.contains('task-checkbox')) {
     const taskItem = event.target.closest('li');
     const taskId = taskItem.dataset.id;
-    const label = taskItem.querySelector('.task-text');
 
-    // Buscamos la tarea en el Array en memoria
     const task = tasks.find(t => t.id === taskId);
-    
+
     if (task) {
-      // Invertimos el valor de 'completed' (true -> false o false -> true)
       task.completed = event.target.checked;
-
-      // Cambiamos el estilo visual del texto
-      if (task.completed) {
-        label.classList.add('line-through', 'text-gray-400');
-      } else {
-        label.classList.remove('line-through', 'text-gray-400');
-      }
-
-      console.log('Estado actualizado de la tarea:', task);
+      saveTasksToLocalStorage();
+      renderFilteredTasks();
+      updatePendingCounter();
     }
   }
 });
 
+// 6. Escuchador del evento 'change' en el select de filtro
+if (filterSelect) {
+  filterSelect.addEventListener('change', function(event) {
+    currentFilter = event.target.value;
+    renderFilteredTasks();
+  });
+}
 
+// 7. Carga inicial
+document.addEventListener('DOMContentLoaded', loadTasksFromLocalStorage);
