@@ -22,48 +22,47 @@
     <main class="flex-1 w-full flex flex-col gap-6">
 
       <!-- Sección 1: Formulario de Nueva Tarea (Tarjeta flotante) -->
-      <section class="bg-white p-6 rounded-lg shadow-md">
-        <h2 class="text-xl font-bold text-gray-800 mb-4">Nueva Tarea</h2>
+<section class="bg-white p-6 rounded-lg shadow-md">
+  <h2 class="text-xl font-bold text-gray-800 mb-4">Nueva Tarea</h2>
 
-        <form id="task-form" class="flex flex-col gap-4">
-          <!-- Campo 1: Descripción -->
-          <div class="flex flex-col gap-1">
-            <label for="task-title" class="text-sm font-medium text-gray-700">Descripción:</label>
-            <input
-              type="text"
-              id="task-title"
-              name="title"
-              placeholder="Ingrese la descripción de la tarea"
-              required
-              class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
-            >
-          </div>
+  <form id="task-form" class="flex flex-col gap-4">
+    <!-- Campo 1: Descripción -->
+    <div class="flex flex-col gap-1">
+      <label for="task-title" class="text-sm font-medium text-gray-700">Descripción:</label>
+      <input
+        type="text"
+        id="task-title"
+        name="title"
+        placeholder="Ingrese la descripción de la tarea"
+        required
+        class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+      />
+    </div>
 
-          <!-- Campo 2: Categoría -->
-          <div class="flex flex-col gap-1">
-            <label for="task-category" class="text-sm font-medium text-gray-700">Categoría:</label>
-            <select
-              id="task-category"
-              name="taskCategory"
-              class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
-            >
-              <option value="">Seleccione una categoría</option>
-              <option value="General">General</option>
-              <option value="Estudios">Estudios</option>
-              <option value="Personal">Personal</option>
-            </select>
-          </div>
+    <!-- Campo 2: Categoría -->
+    <div class="flex flex-col gap-1">
+      <label for="task-category" class="text-sm font-medium text-gray-700">Categoría:</label>
+      <select
+        id="task-category"
+        name="category"
+        class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+      >
+        <option value="General">General</option>
+        <option value="Estudios">Estudios</option>
+        <option value="Trabajo">Trabajo</option>
+        <option value="Personal">Personal</option>
+      </select>
+    </div>
 
-          <!-- Botón de guardado -->
-          <button
-            type="submit"
-            id="btn-add-task"
-            class="mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold p-3 rounded-lg transition active:scale-95"
-          >
-            Guardar Tarea
-          </button>
-        </form>
-      </section>
+    <!-- Botón Submit -->
+    <button
+      type="submit"
+      class="bg-indigo-600 text-white font-medium py-3 px-4 rounded-lg hover:bg-indigo-700 transition-colors"
+    >
+      Añadir tarea
+    </button>
+  </form>
+</section>
 
       <!-- Sección 2: Lista y Filtros (Tarjeta flotante) -->
       <section class="bg-white p-6 rounded-lg shadow-md">
@@ -115,7 +114,8 @@
   </div> <!-- Cierre del contenedor principal -->
 
   <!-- Plantilla HTML para clonar con JS -->
-<template id="task-item-template">
+<template id="task-item-template"aria-label="Eliminar tarea ">
+
   <!-- Revisa que ponga 'task-item' dentro de class -->
   <li class="task-item flex items-center justify-between p-3 border-b border-gray-100">
     <div class="flex items-center gap-3">
