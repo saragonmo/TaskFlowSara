@@ -4,8 +4,12 @@ const taskTitleInput = document.getElementById('task-title');
 const taskCategorySelect = document.getElementById('task-category');
 const taskList = document.getElementById('task-list');
 const taskTemplate = document.getElementById('task-item-template');
-const pendingCounter = document.getElementById('pending-counter');
 const filterSelect = document.getElementById('filter-select');
+
+// Seleccionamos los 3 contadores del panel de estadísticas <--
+const statTotal = document.getElementById('stat-total');
+const statPending = document.getElementById('stat-pending');
+const statCompleted = document.getElementById('stat-completed');
 
 // Estado global de la aplicación
 const tasks = [];
@@ -16,11 +20,15 @@ function saveTasksToLocalStorage() {
   localStorage.setItem('tasks', JSON.stringify(tasks));
 }
 
-function updatePendingCounter() {
-  if (pendingCounter) {
-    const count = tasks.filter(task => !task.completed).length;
-    pendingCounter.textContent = count;
-  }
+// Función actualizada para calcular y pintar las 3 estadísticas <--
+function updateStats() {
+  const total = tasks.length;
+  const completed = tasks.filter(task => task.completed).length;
+  const pending = total - completed;
+
+  if (statTotal) statTotal.textContent = total;
+  if (statPending) statPending.textContent = pending;
+  if (statCompleted) statCompleted.textContent = completed;
 }
 
 function renderFilteredTasks() {
@@ -46,7 +54,7 @@ function loadTasksFromLocalStorage() {
     tasks.push(...parsedTasks);
   }
   renderFilteredTasks();
-  updatePendingCounter();
+  updateStats(); // <--
 }
 
 // 3. Renderizar una tarea con la plantilla <template>
@@ -92,7 +100,7 @@ taskForm.addEventListener('submit', function(event) {
   tasks.push(newTask);
   saveTasksToLocalStorage();
   renderFilteredTasks();
-  updatePendingCounter();
+  updateStats(); // <--
 
   taskForm.reset();
 });
@@ -111,7 +119,7 @@ taskList.addEventListener('click', function(event) {
 
     saveTasksToLocalStorage();
     renderFilteredTasks();
-    updatePendingCounter();
+    updateStats(); // <--
   }
 
   // Completar / Desmarcar
@@ -125,7 +133,7 @@ taskList.addEventListener('click', function(event) {
       task.completed = event.target.checked;
       saveTasksToLocalStorage();
       renderFilteredTasks();
-      updatePendingCounter();
+      updateStats(); // <--
     }
   }
 });
