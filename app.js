@@ -17,7 +17,14 @@ let currentFilter = 'all';
 
 // 2. Funciones de ayuda y localStorage
 function saveTasksToLocalStorage() {
-  localStorage.setItem('tasks', JSON.stringify(tasks));
+  try {
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+  } catch (error) {
+    console.error(
+      'No se pudieron guardar las tareas: la cuota de localStorage está llena o el almacenamiento no está disponible.',
+      error
+    );
+  }
 }
 
 // Función actualizada para calcular y pintar las 3 estadísticas <--
@@ -65,6 +72,7 @@ function renderTask(task) {
   const checkbox = clone.querySelector('.task-checkbox');
   const label = clone.querySelector('.task-text');
   const badge = clone.querySelector('.task-badge');
+  const btnDelete = clone.querySelector('.btn-delete');
 
   li.dataset.id = task.id;
   checkbox.id = `task-${task.id}`;
@@ -73,6 +81,7 @@ function renderTask(task) {
   label.textContent = task.title;
   label.setAttribute('for', `task-${task.id}`);
   badge.textContent = task.category;
+  btnDelete.setAttribute('aria-label', `Eliminar tarea: ${task.title}`);
 
   if (task.completed) {
     label.classList.add('line-through', 'text-gray-400');
