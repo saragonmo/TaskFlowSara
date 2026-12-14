@@ -1,36 +1,3 @@
-# Comparativa de Asistentes IA (ChatGPT vs Claude)
-
-## 1. Explicación de conceptos técnicos
-Prompt utilizado: Actúa como un desarrollador senior de frontend. Explícame de forma clara y con un ejemplo sencillo qué es la "delegación de eventos" (Event Delegation) en JavaScript y por qué es mejor usarla en una lista dinámica de tareas en lugar de añadir un addEventListener a cada botón de eliminar.
-
-## 2. Detección de errores en código
-Revisa este código JavaScript de una app de tareas, encuentra todos los errores que tiene, explícame por qué fallan y dame el código corregido:
-
-function loadTasks() {
-  const data = localStorage.get('tasks');
-  if (data) {
-    const tasks = JSON.parse(data);
-    tasks.forEach(task => {
-      if (task.completed = true) {
-        console.log('Completada:', task.title);
-      }
-    });
-  }
-}
-
-function getPendingTasks(tasks) {
-  return tasks.filter(task => task.completed);
-}
-## 3. Generación de funciones desde lenguaje natural
-Escribe una función en JavaScript puro llamada `filtrarYOrdenarTareas` que reciba un array de objetos tarea (con propiedades `id`, `title`, `category` y `completed`), un texto de búsqueda y una categoría. Debe devolver las tareas que coincidan con la categoría (o todas si la categoría es 'Todas'), que contengan el texto de búsqueda en su título (sin importar mayúsculas o minúsculas) y ordenadas poniendo primero las tareas pendientes y después las completadas.
-## 4. Conclusiones
-Lo que he podido observar al realizar las comparativas es que con Chat GPT obtengo respuestas mas claras y fáciles de entender sin dar muchos rodeos pero sí haciendo una pequeña introducción en la explicación para poder situarte y entender mejor lo que viene después en la explicación, Claude da respuestas de mayor calidad 
-
-# Comparativa de Asistentes IA (ChatGPT vs Claude)
-
-En este documento se recoge el análisis comparativo entre **ChatGPT** y **Claude** tras someter ambos modelos a exactamente los mismos tres prompts aplicados al contexto técnico del proyecto **TaskFlow** (JavaScript Vanilla, manipulación del DOM y `localStorage`).
-
----
 
 ## 1. Explicación de conceptos técnicos
 
